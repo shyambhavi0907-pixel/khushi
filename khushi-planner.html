@@ -1,0 +1,2825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<title>खुशी का Planner ✿</title>
+
+
+<style>
+
+/* =====================================
+   GENERAL
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+
+    --bg: #f7f3ea;
+    --paper: #fffdf8;
+    --ink: #4c4a47;
+    --line: #bdb8b0;
+
+    --pink: #f3cbd1;
+    --yellow: #f6e7b6;
+    --green: #dce7c8;
+    --blue: #d5e4ed;
+    --purple: #e2d7ef;
+    --peach: #f5d9c2;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--bg);
+
+    color: var(--ink);
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+}
+
+
+button,
+input,
+textarea {
+
+    font-family: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+
+/* =====================================
+   PAGE SYSTEM
+===================================== */
+
+.page {
+
+    display: none;
+
+    min-height: 100vh;
+
+}
+
+.page.active {
+
+    display: block;
+
+}
+
+
+/* =====================================
+   WEEKLY PAGE
+===================================== */
+
+#weeklyPage {
+
+    height: 100vh;
+
+    padding: 14px;
+
+    overflow: hidden;
+
+}
+
+
+.weekly-layout {
+
+    height: 100%;
+
+    max-width: 1800px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-rows:
+        auto 1fr;
+
+}
+
+
+/* =====================================
+   HEADER
+===================================== */
+
+.planner-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding:
+        0 8px 10px;
+
+}
+
+
+.planner-title {
+
+    text-align: center;
+
+    flex: 1;
+
+}
+
+
+.planner-title h1 {
+
+    margin: 0;
+
+    font-family:
+        "Noto Serif Devanagari",
+        serif;
+
+    font-size:
+        clamp(30px, 3vw, 48px);
+
+    font-weight: 600;
+
+}
+
+
+.planner-title p {
+
+    margin:
+        2px 0 0;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    opacity: 0.7;
+
+}
+
+
+.week-nav {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+
+.week-nav button {
+
+    border:
+        1.5px solid var(--ink);
+
+    background:
+        var(--paper);
+
+    border-radius: 8px;
+
+    padding:
+        6px 10px;
+
+    font-size: 12px;
+
+}
+
+
+.week-nav button:hover {
+
+    background:
+        var(--purple);
+
+}
+
+
+#weekLabel {
+
+    min-width: 150px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+}
+
+
+/* =====================================
+   DASHBOARD
+===================================== */
+
+.dashboard {
+
+    min-height: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 2.35fr)
+        minmax(280px, 0.85fr);
+
+    gap: 14px;
+
+}
+
+
+/* =====================================
+   WEEK AT A GLANCE
+===================================== */
+
+.week-section {
+
+    min-width: 0;
+
+    min-height: 0;
+
+    background:
+        var(--paper);
+
+    border:
+        1.5px solid var(--ink);
+
+    border-radius: 14px;
+
+    padding: 10px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.section-heading {
+
+    text-align: center;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 8px;
+
+}
+
+
+.week-table {
+
+    flex: 1;
+
+    min-height: 0;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(7, 1fr);
+
+    grid-template-rows:
+        52px
+        repeat(10, minmax(0, 1fr));
+
+    border-top:
+        1px solid var(--line);
+
+    border-left:
+        1px solid var(--line);
+
+}
+
+
+/* =====================================
+   DAY HEADERS
+===================================== */
+
+.day-header {
+
+    border-right:
+        1px solid var(--line);
+
+    border-bottom:
+        1px solid var(--line);
+
+    text-align: center;
+
+    padding:
+        7px 3px;
+
+    cursor: pointer;
+
+    transition:
+        0.2s;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+
+.day-header:hover {
+
+    filter:
+        brightness(0.96);
+
+    transform:
+        scale(1.015);
+
+}
+
+
+.day-date {
+
+    display: block;
+
+    font-size: 10px;
+
+    font-weight: normal;
+
+    margin-top: 4px;
+
+}
+
+
+.day-0 {
+    background: var(--pink);
+}
+
+.day-1 {
+    background: var(--yellow);
+}
+
+.day-2 {
+    background: var(--green);
+}
+
+.day-3 {
+    background: #f1d1d3;
+}
+
+.day-4 {
+    background: var(--purple);
+}
+
+.day-5 {
+    background: var(--blue);
+}
+
+.day-6 {
+    background: var(--peach);
+}
+
+
+/* =====================================
+   EDITABLE CELLS
+===================================== */
+
+.week-cell {
+
+    min-width: 0;
+
+    min-height: 0;
+
+    border-right:
+        1px solid var(--line);
+
+    border-bottom:
+        1px solid var(--line);
+
+}
+
+
+.week-cell textarea {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    border: none;
+
+    background: transparent;
+
+    resize: none;
+
+    outline: none;
+
+    padding: 5px;
+
+    font-size: 11px;
+
+    color: var(--ink);
+
+}
+
+
+/* =====================================
+   RIGHT SIDE
+===================================== */
+
+.side-panel {
+
+    min-height: 0;
+
+    display: grid;
+
+    grid-template-rows:
+        1fr
+        0.9fr
+        1fr
+        1.15fr;
+
+    gap: 10px;
+
+}
+
+
+.board {
+
+    min-height: 0;
+
+    overflow: hidden;
+
+    background:
+        var(--paper);
+
+    border:
+        1.5px solid var(--ink);
+
+    border-radius: 12px;
+
+    display: flex;
+
+    flex-direction: column;
+
+}
+
+
+.board-title {
+
+    padding: 7px;
+
+    text-align: center;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 1.5px;
+
+}
+
+
+.board-content {
+
+    flex: 1;
+
+    min-height: 0;
+
+    padding: 8px;
+
+}
+
+
+.pink-board {
+    background: var(--pink);
+}
+
+.yellow-board {
+    background: var(--yellow);
+}
+
+.purple-board {
+    background: var(--purple);
+}
+
+.green-board {
+    background: var(--green);
+}
+
+
+/* =====================================
+   MINI LIST
+===================================== */
+
+.mini-list {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+}
+
+
+.mini-row {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+}
+
+
+.mini-row input[type="checkbox"] {
+
+    width: 15px;
+
+    height: 15px;
+
+    flex-shrink: 0;
+
+    accent-color:
+        #8fac76;
+
+}
+
+
+.mini-row input[type="text"] {
+
+    width: 100%;
+
+    border: none;
+
+    border-bottom:
+        1px solid #bcb8b0;
+
+    outline: none;
+
+    background: transparent;
+
+    padding:
+        4px 2px;
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================
+   MATH ACADEMICS BUTTON
+===================================== */
+
+.academics-board {
+
+    cursor: pointer;
+
+    transition:
+        0.2s;
+
+}
+
+
+.academics-board:hover {
+
+    transform:
+        translateY(-2px);
+
+    box-shadow:
+        3px 5px 10px
+        rgba(0,0,0,0.08);
+
+}
+
+
+.academics-content {
+
+    height: 100%;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+}
+
+
+.academics-icon {
+
+    font-size: 28px;
+
+}
+
+
+.academics-content strong {
+
+    margin-top: 5px;
+
+    font-size: 14px;
+
+    letter-spacing: 1px;
+
+}
+
+
+.subjects-small {
+
+    margin-top: 7px;
+
+    font-size: 11px;
+
+}
+
+
+.open-text {
+
+    margin-top: 6px;
+
+    font-size: 10px;
+
+    opacity: 0.65;
+
+}
+
+
+/* =====================================
+   NOTES
+===================================== */
+
+.notes-area {
+
+    width: 100%;
+
+    height: 100%;
+
+    min-height: 0;
+
+    border: none;
+
+    outline: none;
+
+    resize: none;
+
+    padding: 2px;
+
+    background:
+
+        repeating-linear-gradient(
+
+            to bottom,
+
+            transparent,
+
+            transparent 21px,
+
+            rgba(120,120,120,0.18) 22px
+
+        );
+
+    line-height: 22px;
+
+    font-size: 11px;
+
+}
+
+
+/* =====================================
+   DAILY PLANNER
+===================================== */
+
+#dailyPage {
+
+    background:
+        var(--bg);
+
+    padding: 20px;
+
+}
+
+
+.daily-container {
+
+    max-width: 1100px;
+
+    margin: auto;
+
+}
+
+
+.page-top {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 20px;
+
+}
+
+
+.back-button {
+
+    border:
+        1.5px solid var(--ink);
+
+    background:
+        var(--paper);
+
+    border-radius: 9px;
+
+    padding:
+        8px 12px;
+
+}
+
+
+.back-button:hover {
+
+    background:
+        var(--purple);
+
+}
+
+
+.page-title {
+
+    flex: 1;
+
+    text-align: center;
+
+}
+
+
+.page-title h1 {
+
+    margin: 0;
+
+    font-family: cursive;
+
+    font-size: 42px;
+
+}
+
+
+.page-title p {
+
+    margin:
+        3px 0;
+
+    font-size: 13px;
+
+    opacity: 0.7;
+
+}
+
+
+.daily-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 15px;
+
+}
+
+
+.daily-card {
+
+    background:
+        var(--paper);
+
+    border:
+        1.5px solid var(--ink);
+
+    border-radius: 13px;
+
+    overflow: hidden;
+
+}
+
+
+.daily-card.full {
+
+    grid-column:
+        1 / -1;
+
+}
+
+
+.daily-card-title {
+
+    padding: 9px;
+
+    text-align: center;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+}
+
+
+.daily-card-content {
+
+    padding: 12px;
+
+}
+
+
+.daily-list-row {
+
+    display: flex;
+
+    gap: 7px;
+
+    margin-bottom: 9px;
+
+    align-items: center;
+
+}
+
+
+.daily-list-row input[type="checkbox"] {
+
+    width: 17px;
+
+    height: 17px;
+
+}
+
+
+.daily-list-row input[type="text"] {
+
+    flex: 1;
+
+    border: none;
+
+    border-bottom:
+        1px solid #bbb;
+
+    background: transparent;
+
+    outline: none;
+
+    padding: 5px;
+
+}
+
+
+.daily-textarea {
+
+    width: 100%;
+
+    min-height: 180px;
+
+    border: none;
+
+    outline: none;
+
+    resize: vertical;
+
+    line-height: 28px;
+
+    background:
+
+        repeating-linear-gradient(
+
+            to bottom,
+
+            transparent,
+
+            transparent 27px,
+
+            rgba(120,120,120,0.18) 28px
+
+        );
+
+}
+
+
+.moods {
+
+    display: flex;
+
+    justify-content: space-around;
+
+}
+
+
+.mood {
+
+    font-size: 28px;
+
+    background: transparent;
+
+    border:
+        2px solid transparent;
+
+    border-radius: 50%;
+
+    width: 48px;
+
+    height: 48px;
+
+}
+
+
+.mood.selected {
+
+    background:
+        var(--yellow);
+
+    border-color:
+        #d2bd78;
+
+}
+
+
+/* =====================================
+   MATH PAGE
+===================================== */
+
+#academicsPage {
+
+    background:
+        var(--bg);
+
+    padding: 20px;
+
+    min-height: 100vh;
+
+}
+
+
+.academics-container {
+
+    max-width: 900px;
+
+    margin: auto;
+
+}
+
+
+.math-column {
+
+    min-height: 600px;
+
+    background:
+        var(--paper);
+
+    border:
+        1.5px solid var(--ink);
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+}
+
+
+.math-header {
+
+    padding: 15px;
+
+    text-align: center;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    background:
+        var(--blue);
+
+    font-size: 17px;
+
+}
+
+
+.topics {
+
+    padding: 12px;
+
+}
+
+
+.topic-row {
+
+    padding:
+        10px 3px 15px;
+
+    border-bottom:
+        1px solid #d1ccc4;
+
+}
+
+
+.topic-input {
+
+    width: 100%;
+
+    border: none;
+
+    border-bottom:
+        1px solid #888;
+
+    outline: none;
+
+    background: transparent;
+
+    padding:
+        7px 3px;
+
+    font-size: 14px;
+
+}
+
+
+.topic-input::placeholder {
+
+    color: #aaa;
+
+}
+
+
+.task-dots {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, 1fr);
+
+    gap: 8px;
+
+    margin-top: 11px;
+
+}
+
+
+.task-dot {
+
+    width: 30px;
+
+    height: 30px;
+
+    justify-self: center;
+
+    border-radius: 50%;
+
+    border:
+        1.5px solid #777;
+
+    background:
+        white;
+
+    color:
+        transparent;
+
+    font-weight: bold;
+
+}
+
+
+.task-dot.done {
+
+    background:
+        #a8c79a;
+
+    border-color:
+        #729765;
+
+    color:
+        white;
+
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 950px) {
+
+    #weeklyPage {
+
+        height: auto;
+
+        overflow: auto;
+
+    }
+
+
+    .dashboard {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .week-section {
+
+        min-height:
+            650px;
+
+    }
+
+
+    .side-panel {
+
+        grid-template-columns:
+            1fr 1fr;
+
+        grid-template-rows:
+            auto auto;
+
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .side-panel,
+    .daily-grid {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .daily-card.full {
+
+        grid-column:
+            auto;
+
+    }
+
+
+    .week-table {
+
+        min-width:
+            650px;
+
+    }
+
+
+    .week-section {
+
+        overflow-x:
+            auto;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     WEEKLY PAGE
+===================================== -->
+
+<div id="weeklyPage"
+     class="page active">
+
+
+<div class="weekly-layout">
+
+
+<header class="planner-header">
+
+
+<div class="week-nav">
+
+<button onclick="changeWeek(-1)">
+←
+</button>
+
+
+<span id="weekLabel">
+</span>
+
+
+<button onclick="changeWeek(1)">
+→
+</button>
+
+</div>
+
+
+<div class="planner-title">
+
+<h1>
+खुशी का प्लानर ✿
+</h1>
+
+
+<p>
+MY LITTLE SPACE TO PLAN
+</p>
+
+</div>
+
+
+<div style="width:170px">
+</div>
+
+
+</header>
+
+
+<main class="dashboard">
+
+
+<!-- WEEK -->
+
+
+<section class="week-section">
+
+
+<div class="section-heading">
+WEEK AT A GLANCE
+</div>
+
+
+<div id="weekTable"
+     class="week-table">
+</div>
+
+
+</section>
+
+
+<!-- RIGHT SIDE -->
+
+
+<aside class="side-panel">
+
+
+<!-- PRIORITIES -->
+
+
+<div class="board">
+
+
+<div class="board-title pink-board">
+✦ TOP PRIORITIES
+</div>
+
+
+<div class="board-content">
+
+<div id="priorities"
+     class="mini-list">
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- MATH -->
+
+
+<div class="board academics-board"
+     onclick="openAcademics()">
+
+
+<div class="board-title green-board">
+➗ MATHEMATICS
+</div>
+
+
+<div class="board-content academics-content">
+
+
+<div class="academics-icon">
+➗ 📐 ∑
+</div>
+
+
+<strong>
+MATH PLANNER
+</strong>
+
+
+<div class="subjects-small">
+Topics · Practice · Revision
+</div>
+
+
+<div class="open-text">
+Click to open →
+</div>
+
+
+</div>
+
+
+</div>
+
+
+<!-- REMINDERS -->
+
+
+<div class="board">
+
+
+<div class="board-title yellow-board">
+✦ REMINDERS
+</div>
+
+
+<div class="board-content">
+
+<div id="reminders"
+     class="mini-list">
+</div>
+
+</div>
+
+
+</div>
+
+
+<!-- NOTES -->
+
+
+<div class="board">
+
+
+<div class="board-title purple-board">
+✎ NOTES
+</div>
+
+
+<div class="board-content">
+
+
+<textarea
+id="weeklyNotes"
+class="notes-area"
+placeholder="write anything...">
+</textarea>
+
+
+</div>
+
+</div>
+
+
+</aside>
+
+
+</main>
+
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================
+     DAILY PAGE
+===================================== -->
+
+<div id="dailyPage"
+     class="page">
+
+
+<div class="daily-container">
+
+
+<div class="page-top">
+
+
+<button class="back-button"
+        onclick="openWeekly()">
+
+← Weekly Planner
+
+</button>
+
+
+<div class="page-title">
+
+<h1 id="dailyTitle">
+daily planner ✿
+</h1>
+
+
+<p id="dailyDate">
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="daily-grid">
+
+
+<div class="daily-card">
+
+
+<div class="daily-card-title yellow-board">
+TODAY'S MOOD
+</div>
+
+
+<div class="daily-card-content">
+
+
+<div class="moods">
+
+
+<button class="mood"
+onclick="chooseMood('😭')">
+😭
+</button>
+
+
+<button class="mood"
+onclick="chooseMood('😕')">
+😕
+</button>
+
+
+<button class="mood"
+onclick="chooseMood('🙂')">
+🙂
+</button>
+
+
+<button class="mood"
+onclick="chooseMood('😊')">
+😊
+</button>
+
+
+<button class="mood"
+onclick="chooseMood('🤩')">
+🤩
+</button>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="daily-card">
+
+
+<div class="daily-card-title pink-board">
+TOP PRIORITIES
+</div>
+
+
+<div class="daily-card-content">
+
+<div id="dailyPriorities">
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="daily-card">
+
+
+<div class="daily-card-title green-board">
+TO DO
+</div>
+
+
+<div class="daily-card-content">
+
+<div id="dailyTodo">
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="daily-card">
+
+
+<div class="daily-card-title blue-board">
+TODAY'S PLAN
+</div>
+
+
+<div class="daily-card-content">
+
+<div id="dailyPlan">
+</div>
+
+</div>
+
+</div>
+
+
+
+<div class="daily-card full">
+
+
+<div class="daily-card-title purple-board">
+NOTES & THOUGHTS
+</div>
+
+
+<div class="daily-card-content">
+
+
+<textarea
+id="dailyNotes"
+class="daily-textarea"
+placeholder="write anything...">
+</textarea>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- =====================================
+     MATHEMATICS PAGE
+===================================== -->
+
+<div id="academicsPage"
+     class="page">
+
+
+<div class="academics-container">
+
+
+<div class="page-top">
+
+
+<button class="back-button"
+        onclick="openWeekly()">
+
+← Weekly Planner
+
+</button>
+
+
+<div class="page-title">
+
+<h1>
+Mathematics ➗
+</h1>
+
+
+<p>
+Write a topic and press Enter to add another one
+</p>
+
+</div>
+
+
+</div>
+
+
+<div class="math-column">
+
+
+<div class="math-header">
+
+➗ MATHEMATICS
+
+</div>
+
+
+<div id="mathTopics"
+     class="topics">
+</div>
+
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<script>
+
+/* =====================================
+   IMPORTANT:
+   KHUSHI'S UNIQUE STORAGE PREFIX
+===================================== */
+
+const STORAGE_PREFIX =
+    "KHUSHI_PLANNER_";
+
+
+/* =====================================
+   STORAGE
+===================================== */
+
+function read(key, fallback) {
+
+    try {
+
+        const value =
+            localStorage.getItem(
+                STORAGE_PREFIX + key
+            );
+
+
+        return value
+            ? JSON.parse(value)
+            : fallback;
+
+
+    } catch {
+
+        return fallback;
+
+    }
+
+}
+
+
+function save(key, value) {
+
+    localStorage.setItem(
+
+        STORAGE_PREFIX + key,
+
+        JSON.stringify(value)
+
+    );
+
+}
+
+
+/* =====================================
+   NAVIGATION
+===================================== */
+
+function showPage(id) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove(
+                "active"
+            );
+
+        });
+
+
+    document
+        .getElementById(id)
+        .classList.add(
+            "active"
+        );
+
+
+    window.scrollTo(0,0);
+
+}
+
+
+function openWeekly() {
+
+    showPage(
+        "weeklyPage"
+    );
+
+    renderWeekly();
+
+}
+
+
+function openAcademics() {
+
+    showPage(
+        "academicsPage"
+    );
+
+    renderMath();
+
+}
+
+
+/* =====================================
+   WEEK
+===================================== */
+
+let weekOffset = 0;
+
+
+function getMonday() {
+
+    const today =
+        new Date();
+
+
+    today.setHours(
+        12,0,0,0
+    );
+
+
+    const day =
+        today.getDay();
+
+
+    const difference =
+        day === 0
+            ? -6
+            : 1 - day;
+
+
+    today.setDate(
+
+        today.getDate()
+        +
+        difference
+        +
+        weekOffset * 7
+
+    );
+
+
+    return today;
+
+}
+
+
+function getDateKey(date) {
+
+    const year =
+        date.getFullYear();
+
+
+    const month =
+        String(
+            date.getMonth() + 1
+        ).padStart(2,"0");
+
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(2,"0");
+
+
+    return `${year}-${month}-${day}`;
+
+}
+
+
+function shortDate(date) {
+
+    return date.toLocaleDateString(
+        "en-GB",
+        {
+            day:"numeric",
+            month:"short"
+        }
+    );
+
+}
+
+
+function fullDate(date) {
+
+    return date.toLocaleDateString(
+        "en-GB",
+        {
+            weekday:"long",
+            day:"numeric",
+            month:"long",
+            year:"numeric"
+        }
+    );
+
+}
+
+
+function changeWeek(direction) {
+
+    weekOffset += direction;
+
+    renderWeekly();
+
+}
+
+
+/* =====================================
+   WEEKLY TABLE
+===================================== */
+
+function renderWeekly() {
+
+    const monday =
+        getMonday();
+
+
+    const sunday =
+        new Date(
+            monday
+        );
+
+
+    sunday.setDate(
+        monday.getDate() + 6
+    );
+
+
+    document
+        .getElementById(
+            "weekLabel"
+        )
+        .textContent =
+
+        `${shortDate(monday)}
+        –
+        ${shortDate(sunday)}`;
+
+
+    const table =
+        document.getElementById(
+            "weekTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    const weekKey =
+        getDateKey(
+            monday
+        );
+
+
+    const days = [
+
+        "MON",
+        "TUE",
+        "WED",
+        "THU",
+        "FRI",
+        "SAT",
+        "SUN"
+
+    ];
+
+
+    /* DAY HEADERS */
+
+    for (
+        let day = 0;
+        day < 7;
+        day++
+    ) {
+
+
+        const date =
+            new Date(
+                monday
+            );
+
+
+        date.setDate(
+            monday.getDate()
+            +
+            day
+        );
+
+
+        const header =
+            document.createElement(
+                "div"
+            );
+
+
+        header.className =
+            `day-header day-${day}`;
+
+
+        header.innerHTML =
+
+            `${days[day]}
+
+            <span class="day-date">
+
+            ${shortDate(date)}
+
+            </span>`;
+
+
+        header.onclick =
+            () => openDaily(
+                getDateKey(date)
+            );
+
+
+        table.appendChild(
+            header
+        );
+
+    }
+
+
+    /* 10 ROWS */
+
+    for (
+        let row = 0;
+        row < 10;
+        row++
+    ) {
+
+
+        for (
+            let day = 0;
+            day < 7;
+            day++
+        ) {
+
+
+            const cell =
+                document.createElement(
+                    "div"
+                );
+
+
+            cell.className =
+                "week-cell";
+
+
+            const textarea =
+                document.createElement(
+                    "textarea"
+                );
+
+
+            const storageKey =
+
+                `week-${weekKey}-${day}-${row}`;
+
+
+            textarea.value =
+                read(
+                    storageKey,
+                    ""
+                );
+
+
+            textarea.addEventListener(
+                "input",
+                () => {
+
+                    save(
+                        storageKey,
+                        textarea.value
+                    );
+
+                }
+            );
+
+
+            cell.appendChild(
+                textarea
+            );
+
+
+            table.appendChild(
+                cell
+            );
+
+        }
+
+    }
+
+
+    renderMiniList(
+        "priorities",
+        `priorities-${weekKey}`,
+        4
+    );
+
+
+    renderMiniList(
+        "reminders",
+        `reminders-${weekKey}`,
+        4
+    );
+
+
+    const notes =
+        document.getElementById(
+            "weeklyNotes"
+        );
+
+
+    notes.value =
+        read(
+            `notes-${weekKey}`,
+            ""
+        );
+
+
+    notes.oninput =
+        () => {
+
+            save(
+                `notes-${weekKey}`,
+                notes.value
+            );
+
+        };
+
+}
+
+
+/* =====================================
+   MINI LIST
+===================================== */
+
+function renderMiniList(
+    containerId,
+    storageKey,
+    amount
+) {
+
+
+    const container =
+        document.getElementById(
+            containerId
+        );
+
+
+    container.innerHTML = "";
+
+
+    let items =
+        read(
+            storageKey,
+            null
+        );
+
+
+    if (!items) {
+
+
+        items =
+            Array.from(
+                {
+                    length: amount
+                },
+
+                () => ({
+
+                    text:"",
+                    done:false
+
+                })
+
+            );
+
+    }
+
+
+    items.forEach(
+        (item,index) => {
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "mini-row";
+
+
+            const checkbox =
+                document.createElement(
+                    "input"
+                );
+
+
+            checkbox.type =
+                "checkbox";
+
+
+            checkbox.checked =
+                item.done;
+
+
+            checkbox.onchange =
+                () => {
+
+                    items[index].done =
+                        checkbox.checked;
+
+
+                    save(
+                        storageKey,
+                        items
+                    );
+
+                };
+
+
+            const input =
+                document.createElement(
+                    "input"
+                );
+
+
+            input.type =
+                "text";
+
+
+            input.value =
+                item.text;
+
+
+            input.placeholder =
+                "write here...";
+
+
+            input.oninput =
+                () => {
+
+                    items[index].text =
+                        input.value;
+
+
+                    save(
+                        storageKey,
+                        items
+                    );
+
+                };
+
+
+            row.appendChild(
+                checkbox
+            );
+
+
+            row.appendChild(
+                input
+            );
+
+
+            container.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   DAILY
+===================================== */
+
+let currentDate = null;
+
+
+function openDaily(dateKey) {
+
+    currentDate =
+        dateKey;
+
+
+    showPage(
+        "dailyPage"
+    );
+
+
+    renderDaily();
+
+}
+
+
+function renderDaily() {
+
+    const date =
+        new Date(
+            currentDate
+            +
+            "T12:00:00"
+        );
+
+
+    document
+        .getElementById(
+            "dailyTitle"
+        )
+        .textContent =
+
+        date
+            .toLocaleDateString(
+                "en-GB",
+                {
+                    weekday:"long"
+                }
+            )
+            .toLowerCase()
+        +
+        " ✿";
+
+
+    document
+        .getElementById(
+            "dailyDate"
+        )
+        .textContent =
+        fullDate(
+            date
+        );
+
+
+    renderDailyList(
+        "dailyPriorities",
+        `daily-priority-${currentDate}`,
+        4
+    );
+
+
+    renderDailyList(
+        "dailyTodo",
+        `daily-todo-${currentDate}`,
+        6
+    );
+
+
+    renderDailyList(
+        "dailyPlan",
+        `daily-plan-${currentDate}`,
+        6,
+        false
+    );
+
+
+    const notes =
+        document.getElementById(
+            "dailyNotes"
+        );
+
+
+    notes.value =
+        read(
+            `daily-notes-${currentDate}`,
+            ""
+        );
+
+
+    notes.oninput =
+        () => {
+
+            save(
+                `daily-notes-${currentDate}`,
+                notes.value
+            );
+
+        };
+
+
+    renderMood();
+
+}
+
+
+function renderDailyList(
+    containerId,
+    storageKey,
+    amount,
+    withCheck = true
+) {
+
+
+    const container =
+        document.getElementById(
+            containerId
+        );
+
+
+    container.innerHTML = "";
+
+
+    let items =
+        read(
+            storageKey,
+            null
+        );
+
+
+    if (!items) {
+
+
+        items =
+            Array.from(
+                {
+                    length:amount
+                },
+
+                () => ({
+
+                    text:"",
+                    done:false
+
+                })
+
+            );
+
+    }
+
+
+    items.forEach(
+        (item,index) => {
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "daily-list-row";
+
+
+            if (withCheck) {
+
+
+                const check =
+                    document.createElement(
+                        "input"
+                    );
+
+
+                check.type =
+                    "checkbox";
+
+
+                check.checked =
+                    item.done;
+
+
+                check.onchange =
+                    () => {
+
+                        items[index].done =
+                            check.checked;
+
+
+                        save(
+                            storageKey,
+                            items
+                        );
+
+                    };
+
+
+                row.appendChild(
+                    check
+                );
+
+            }
+
+
+            const input =
+                document.createElement(
+                    "input"
+                );
+
+
+            input.type =
+                "text";
+
+
+            input.value =
+                item.text;
+
+
+            input.placeholder =
+                "write here...";
+
+
+            input.oninput =
+                () => {
+
+                    items[index].text =
+                        input.value;
+
+
+                    save(
+                        storageKey,
+                        items
+                    );
+
+                };
+
+
+            row.appendChild(
+                input
+            );
+
+
+            container.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   MOOD
+===================================== */
+
+function chooseMood(mood) {
+
+    save(
+        `mood-${currentDate}`,
+        mood
+    );
+
+
+    renderMood();
+
+}
+
+
+function renderMood() {
+
+    const savedMood =
+        read(
+            `mood-${currentDate}`,
+            ""
+        );
+
+
+    document
+        .querySelectorAll(
+            ".mood"
+        )
+        .forEach(
+            button => {
+
+                button.classList.toggle(
+
+                    "selected",
+
+                    button.textContent
+                    ===
+                    savedMood
+
+                );
+
+            }
+        );
+
+}
+
+
+/* =====================================
+   MATHEMATICS
+===================================== */
+
+function renderMath() {
+
+    const container =
+        document.getElementById(
+            "mathTopics"
+        );
+
+
+    container.innerHTML = "";
+
+
+    let topics =
+        read(
+            "math-topics",
+            null
+        );
+
+
+    if (
+        !topics ||
+        topics.length === 0
+    ) {
+
+
+        topics = [{
+
+            name:"",
+
+            tasks:[
+                false,
+                false,
+                false,
+                false
+            ]
+
+        }];
+
+    }
+
+
+    topics.forEach(
+        (topic,index) => {
+
+
+            const row =
+                document.createElement(
+                    "div"
+                );
+
+
+            row.className =
+                "topic-row";
+
+
+            const input =
+                document.createElement(
+                    "input"
+                );
+
+
+            input.type =
+                "text";
+
+
+            input.className =
+                "topic-input";
+
+
+            input.placeholder =
+                "Write a maths topic, then press Enter...";
+
+
+            input.value =
+                topic.name;
+
+
+            input.oninput =
+                () => {
+
+                    topics[index].name =
+                        input.value;
+
+
+                    save(
+                        "math-topics",
+                        topics
+                    );
+
+                };
+
+
+            input.onkeydown =
+                event => {
+
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+
+                        event.preventDefault();
+
+
+                        if (
+                            input.value.trim()
+                            ===
+                            ""
+                        ) {
+
+                            return;
+
+                        }
+
+
+                        if (
+                            index
+                            ===
+                            topics.length - 1
+                        ) {
+
+
+                            topics.push({
+
+                                name:"",
+
+                                tasks:[
+                                    false,
+                                    false,
+                                    false,
+                                    false
+                                ]
+
+                            });
+
+
+                            save(
+                                "math-topics",
+                                topics
+                            );
+
+
+                            renderMath();
+
+
+                            setTimeout(
+                                () => {
+
+                                    const inputs =
+                                        container.querySelectorAll(
+                                            ".topic-input"
+                                        );
+
+
+                                    inputs[
+                                        inputs.length - 1
+                                    ].focus();
+
+
+                                },
+                                0
+                            );
+
+                        }
+
+                    }
+
+                };
+
+
+            row.appendChild(
+                input
+            );
+
+
+            const dots =
+                document.createElement(
+                    "div"
+                );
+
+
+            dots.className =
+                "task-dots";
+
+
+            for (
+                let i = 0;
+                i < 4;
+                i++
+            ) {
+
+
+                const button =
+                    document.createElement(
+                        "button"
+                    );
+
+
+                button.type =
+                    "button";
+
+
+                button.className =
+                    "task-dot";
+
+
+                button.textContent =
+                    "✓";
+
+
+                if (
+                    topic.tasks[i]
+                ) {
+
+                    button.classList.add(
+                        "done"
+                    );
+
+                }
+
+
+                button.onclick =
+                    () => {
+
+
+                        topics[index].tasks[i] =
+
+                            !topics[index].tasks[i];
+
+
+                        button.classList.toggle(
+                            "done"
+                        );
+
+
+                        save(
+                            "math-topics",
+                            topics
+                        );
+
+                    };
+
+
+                dots.appendChild(
+                    button
+                );
+
+            }
+
+
+            row.appendChild(
+                dots
+            );
+
+
+            container.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================
+   START
+===================================== */
+
+renderWeekly();
+
+</script>
+
+
+</body>
+</html>
